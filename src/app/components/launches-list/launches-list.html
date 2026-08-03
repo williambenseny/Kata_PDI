@@ -27,7 +27,7 @@
       @for (launch of filteredLaunches; track launch.flight_number) {
         <mat-card class="launch-card">
           <mat-card-header>
-            <img mat-card-avatar [src]="launch.links?.mission_patch_small" alt="Mission's patch">
+            <img mat-card-avatar [src]="launch.links.mission_patch_small" alt="Mission's patch">
             <mat-card-title>{{ launch.mission_name }}</mat-card-title>
             <mat-card-subtitle>Flight n°{{ launch.flight_number }}</mat-card-subtitle>
           </mat-card-header>
@@ -41,10 +41,16 @@
 
           <mat-card-actions class="card-actions">
             <mat-chip-set>
-              <mat-chip [class.status-success]="launch.success" [class.status-error]="!launch.success">
-                {{ launch.success ? 'Success' : 'Failure' }}
+              <mat-chip [class.status-success]="launch.launch_success" [class.status-error]="!launch.launch_success">
+                {{ launch.launch_success ? 'Success' : 'Failure' }}
               </mat-chip>
             </mat-chip-set>
+            <div>
+              <button mat-icon-button type="button" [attr.aria-label]="launch.isFavorite ? 'Remove from favorites' : 'Add to favorites'" (click)="toggleFavorite(launch.flight_number)">
+                <mat-icon>{{ launch.isFavorite ? 'favorite' : 'favorite_border' }}</mat-icon>
+              </button>
+              <a mat-button [routerLink]="['/launch', launch.flight_number]">Details</a>
+            </div>
           </mat-card-actions>
         </mat-card>
       }

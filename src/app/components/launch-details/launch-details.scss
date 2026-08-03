@@ -1,0 +1,44 @@
+.launch-details-container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.back-link {
+  margin-bottom: 16px;
+}
+
+.launch-details-card {
+  padding: 16px;
+}
+
+.launch-metadata {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.launch-metadata div {
+  display: grid;
+  gap: 4px;
+}
+
+.launch-metadata dt {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.launch-metadata dd {
+  margin: 0;
+}
+
+.status-success {
+  background-color: #e2fbe8;
+  color: #1e7e34;
+}
+
+.status-error {
+  background-color: #fde8e8;
+  color: #c82333;
+}

@@ -1,9 +1,10 @@
 import { createReducer, on } from '@ngrx/store';
 import * as LaunchActions from './launch.actions';
+import { Launch } from '../services/launch.model';
 
 export interface LaunchState {
-  launches: any[];
-  favoriteIds: string[];
+  launches: Launch[];
+  favoriteIds: number[];
   loading: boolean;
   error: unknown;
 }
@@ -25,4 +26,10 @@ export const launchReducer = createReducer(
     error: null
   })),
   on(LaunchActions.loadLaunchesError, (state, { error }) => ({ ...state, loading: false, error })),
+  on(LaunchActions.toggleFavorite, (state, { flightNumber }) => ({
+    ...state,
+    favoriteIds: state.favoriteIds.includes(flightNumber)
+      ? state.favoriteIds.filter(id => id !== flightNumber)
+      : [...state.favoriteIds, flightNumber]
+  })),
 );
