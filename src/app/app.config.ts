@@ -15,7 +15,15 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideHttpClient(),
     
-    provideStore({ launch: launchReducer }),
+    provideStore(
+      { launch: launchReducer },
+      {
+        runtimeChecks: {
+          strictStateImmutability: true,
+          strictActionImmutability: true
+        }
+      }
+    ),
     
     provideEffects([LaunchEffects]),
 

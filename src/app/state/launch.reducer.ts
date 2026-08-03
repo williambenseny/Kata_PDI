@@ -17,7 +17,12 @@ export const initialState: LaunchState = {
 
 export const launchReducer = createReducer(
   initialState,
-  on(LaunchActions.loadLaunches, state => ({ ...state, loading: true })),
-  on(LaunchActions.loadLaunchesSuccess, (state, { launches }) => ({ ...state, loading: false, launches })),
+  on(LaunchActions.loadLaunches, state => ({ ...state, loading: true, error: null })),
+  on(LaunchActions.loadLaunchesSuccess, (state, { launches }) => ({
+    ...state,
+    loading: false,
+    launches: [...launches],
+    error: null
+  })),
   on(LaunchActions.loadLaunchesFailure, (state, { error }) => ({ ...state, loading: false, error })),
 );
