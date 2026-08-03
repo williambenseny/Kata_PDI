@@ -1,7 +1,24 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { Actions, createEffect, ofType } from '@ngrx/effects';
+import { catchError, exhaustMap, map, of } from 'rxjs';
+import { SpacexService } from '../services/spacex';
+import * as LaunchActions from './launch.actions';
 
 
 @Injectable()
 export class LaunchEffects {
+  private readonly actions$ = inject(Actions);
+  private readonly spacexService = inject(SpacexService);
 
+  readonly loadLaunches$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(LaunchActions.loadLaunches),
+      exhaustMap(() =>
+        this.spacexService.getPastLaunches().pipe(
+          map(launches => LaunchActions.loadLaunchesSuccess({ launches })),
+          catchError((error: unknown) => of(LaunchActions.loadLaunchesError({ error })))
+        )
+      )
+    )
+  );
 }

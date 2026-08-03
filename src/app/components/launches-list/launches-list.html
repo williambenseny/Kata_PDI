@@ -14,28 +14,40 @@
     <mat-icon matSuffix>search</mat-icon>
   </mat-form-field>
 
-  <div class="launches-grid">
-    <mat-card *ngFor="let launch of filteredLaunches; trackBy: trackByFlightNumber" class="launch-card">
-      <mat-card-header>
-        <img mat-card-avatar [src]="launch.links?.mission_patch_small" alt="Mission's patch">
-        <mat-card-title>{{ launch.mission_name }}</mat-card-title>
-        <mat-card-subtitle>Flight n°{{ launch.flight_number }}</mat-card-subtitle>
-      </mat-card-header>
+  @if (isLoading$ | async) {
+    <p class="mat-body-large">Loading launches...</p>
+  }
 
-      <mat-card-content class="card-content">
-        <p class="date-text">
-          <mat-icon>calendar_today</mat-icon>
-          {{ launch.launch_date_local | date:'dd/MM/yyyy' }}
-        </p>
-      </mat-card-content>
+  @if (error$ | async) {
+    <p class="mat-body-large">Unable to load launches. Please try again.</p>
+  }
 
-      <mat-card-actions class="card-actions">
-        <mat-chip-set>
-          <mat-chip [class.status-success]="launch.success" [class.status-error]="!launch.success">
-            {{ launch.success ? 'Success' : 'Failure' }}
-          </mat-chip>
-        </mat-chip-set>
-      </mat-card-actions>
-    </mat-card>
-  </div>
+  @if (filteredLaunches$ | async; as filteredLaunches) {
+    <div class="launches-grid">
+      @for (launch of filteredLaunches; track launch.flight_number) {
+        <mat-card class="launch-card">
+          <mat-card-header>
+            <img mat-card-avatar [src]="launch.links?.mission_patch_small" alt="Mission's patch">
+            <mat-card-title>{{ launch.mission_name }}</mat-card-title>
+            <mat-card-subtitle>Flight n°{{ launch.flight_number }}</mat-card-subtitle>
+          </mat-card-header>
+
+          <mat-card-content class="card-content">
+            <p class="date-text">
+              <mat-icon>calendar_today</mat-icon>
+              {{ launch.launch_date_local | date:'dd/MM/yyyy' }}
+            </p>
+          </mat-card-content>
+
+          <mat-card-actions class="card-actions">
+            <mat-chip-set>
+              <mat-chip [class.status-success]="launch.success" [class.status-error]="!launch.success">
+                {{ launch.success ? 'Success' : 'Failure' }}
+              </mat-chip>
+            </mat-chip-set>
+          </mat-card-actions>
+        </mat-card>
+      }
+    </div>
+  }
 </div>

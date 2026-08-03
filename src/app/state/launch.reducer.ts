@@ -5,7 +5,7 @@ export interface LaunchState {
   launches: any[];
   favoriteIds: string[];
   loading: boolean;
-  error: any;
+  error: unknown;
 }
 
 export const initialState: LaunchState = {
@@ -24,5 +24,5 @@ export const launchReducer = createReducer(
     launches: [...launches],
     error: null
   })),
-  on(LaunchActions.loadLaunchesFailure, (state, { error }) => ({ ...state, loading: false, error })),
+  on(LaunchActions.loadLaunchesError, (state, { error }) => ({ ...state, loading: false, error })),
 );
