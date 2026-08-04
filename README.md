@@ -1,41 +1,50 @@
-# Technical Assessment: Angular & NgRx "SpaceX Explorer" v1.0
+# SpaceX Explorer
 
-Welcome! The goal of this technical assessment is to refactor, debug, and finalize an Angular application built for exploring SpaceX rocket launches. 
+Angular application for browsing SpaceX launches from a local mock. It uses Angular Material for the interface and NgRx for launch loading and favorites state.
 
-The application uses **Angular Material** for the UI and **NgRx** for global state management. However, the previous developer rushed the initial implementation. The current codebase contains memory leaks, performance bottlenecks, a critical architectural flaw inside the NgRx Reducer, and missing core async features.
+## Requirements
 
+- Node.js 22+
+- npm 11+
+- Docker (optional)
 
-## 🎯 Your Missions
+## Run locally
 
-1. **Implement the Missing NgRx Effect:**
-   - Currently, the component triggers raw HTTP calls directly via the service. Refactor this logic so the component dispatches a `loadLaunches` action instead.
-   - Create a **NgRx Effect** from scratch to handle the asynchronous stream fetching data from the SpaceX API.
-2. **Feature Development (Details View & Favorites):**
-   - Implement the launch details view, mapped to the `/launch/:id` route.
-   - Leverage the NgRx store to manage the "Favorite" state of a launch. This state must persist seamlessly when navigating back and forth between the list and details views.
-3. **Project configuration :** 
-    - Configure the project to be production ready
+```bash
+npm ci
+npm start
+```
 
-## 🛠️ Technical Specifications
+Open `http://localhost:4200`.
 
-> ⚠️ **Note:** The SpaceX public API is temporarily unavailable. The application is currently using local mock data instead. The endpoints below are the ones that should normally be used — implement your solution as if the API were live (the service layer is already wired to the mock data for you).
+## Quality commands
 
-- **List Endpoint:** ~~`https://api.spacexdata.com/v4/launches/past`~~ → `launches.json` (local mock)
-- **Details Endpoint:** ~~`https://api.spacexdata.com/v4/launches/{id}`~~ → filtered from `launches.json` (local mock)
-- Angular Material is pre-installed. Baseline layouts and grid styling can be found in the component's SCSS file.
+```bash
+npm test -- --watch=false
+npm run build
+```
 
-## 📋 Evaluation Criteria
-- **Clean Architecture:** Proper separation of concerns (Smart vs. Presentational components, encapsulating logic away from templates).
-- **RxJS & NgRx Mastery:** Clean stream manipulation, avoiding nesting subscriptions, keeping the state strictly immutable, and leveraging memoized selectors.
-- **Modern Angular Standards:** Proper usage of Standalone components and modern control flow (or Signals if you choose to introduce them).
-- **TypeScript Rigor:** Explicit interface definitions for API payloads. The use of `any` is strictly prohibited.
-- **Git Hygiene:** Clean, atomic, and descriptive commit history.
+The production build is written to `dist/spaceX_kata/browser`.
 
-## Bonus
-- Setup a docker production ready for this app
+## Run with Docker
 
-## 📦 Submission Guidelines
-1. Push your code to a public GitHub repository.
-2. Create a new `README.md` and ensure it includes straightforward instructions to install and run the project locally 
+Build the production image:
 
-Good luck! We look forward to reviewing your code.
+```bash
+docker build -t spacex-explorer .
+```
+
+Run the container:
+
+```bash
+docker run --rm -p 8080:80 spacex-explorer
+```
+
+Open `http://localhost:8080`.
+
+## Features
+
+- Search past launches from `public/launches.json`.
+- Launch details at `/launch/:id`.
+- Favorites shared between the list and details views during navigation.
+- NgRx actions, effects, reducers, and memoized selectors.

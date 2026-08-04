@@ -1,4 +1,4 @@
-import { ApplicationConfig } from '@angular/core';
+import { ApplicationConfig, isDevMode } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 
@@ -20,16 +20,20 @@ export const appConfig: ApplicationConfig = {
       {
         runtimeChecks: {
           strictStateImmutability: true,
-          strictActionImmutability: true
+          strictActionImmutability: true,
+          strictStateSerializability: true,
+          strictActionSerializability: true
         }
       }
     ),
     
     provideEffects([LaunchEffects]),
 
-    provideStoreDevtools({
-      maxAge: 25,
-      logOnly: false
-    })
+    ...(isDevMode() ? [
+      provideStoreDevtools({
+        maxAge: 25,
+        logOnly: true
+      })
+    ] : [])
   ]
 };

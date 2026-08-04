@@ -6,7 +6,7 @@ export interface LaunchState {
   launches: Launch[];
   favoriteIds: number[];
   loading: boolean;
-  error: unknown;
+  error: string | null;
 }
 
 export const initialState: LaunchState = {

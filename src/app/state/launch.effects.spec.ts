@@ -58,6 +58,6 @@ describe('LaunchEffects', () => {
     const result = firstValueFrom(effects.loadLaunches$);
     actions$.next(LaunchActions.loadLaunches());
 
-    await expect(result).resolves.toEqual(LaunchActions.loadLaunchesError({ error }));
+    await expect(result).resolves.toEqual(LaunchActions.loadLaunchesError({ error: error.message }));
   });
 });

@@ -32,7 +32,7 @@ describe('launchReducer', () => {
   });
 
   it('stores the loading error and ends the loading state', () => {
-    const error = new Error('Unable to load launches');
+    const error = 'Unable to load launches';
     const loadingState = { ...initialState, loading: true };
 
     const nextState = launchReducer(

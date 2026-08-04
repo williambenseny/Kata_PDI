@@ -1,0 +1,10 @@
+node_modules
+.angular
+dist
+.git
+.github
+.vscode
+coverage
+*.log
+Dockerfile
+README.md

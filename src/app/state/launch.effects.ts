@@ -16,7 +16,9 @@ export class LaunchEffects {
       exhaustMap(() =>
         this.spacexService.getPastLaunches().pipe(
           map(launches => LaunchActions.loadLaunchesSuccess({ launches })),
-          catchError((error: unknown) => of(LaunchActions.loadLaunchesError({ error })))
+          catchError((error: unknown) => of(LaunchActions.loadLaunchesError({
+            error: error instanceof Error ? error.message : 'Unable to load launches'
+          })))
         )
       )
     )
